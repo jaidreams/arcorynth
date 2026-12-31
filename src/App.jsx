@@ -10,6 +10,13 @@ import {
 
 const USDC_DECIMALS = 6
 
+function formatApr(rate) {
+  if (rate === null) return '—'
+  // Simple annual rate, with the contract's 1e18 fixed-point scale.
+  const percent = (rate * 365 * 24 * 60 * 60 * 100) / 1e18
+  return percent > 0 && percent < 0.005 ? '<0.01%' : percent.toFixed(2) + '%'
+}
+
 function shortAddr(addr) {
   return addr ? `${addr.slice(0, 6)}…${addr.slice(-4)}` : ''
 }
@@ -27,7 +34,7 @@ export default function App() {
   const [walletBalance, setWalletBalance] = useState('0')
   const [stakedAmount, setStakedAmount] = useState('0')
   const [pendingReward, setPendingReward] = useState(0) // number, for live ticking
-  const [rewardRate, setRewardRate] = useState(0)
+  const [rewardRate, setRewardRate] = useState(null)
 
   const [stakeInput, setStakeInput] = useState('')
   const [unstakeInput, setUnstakeInput] = useState('')
@@ -48,6 +55,7 @@ export default function App() {
   // Note: MetaMask doesn't let a website force a full disconnect —
   // this clears the app's local session so you'd need "Connect Wallet" again.
   const disconnectWallet = () => {
+    setRewardRate(null)
     setAccount(null)
     providerRef.current = null
     setWalletBalance('0')
@@ -115,6 +123,7 @@ export default function App() {
       setPendingReward(Number(formatUnits(pending, USDC_DECIMALS)))
       setRewardRate(Number(rate))
     } catch (e) {
+      setRewardRate(null)
       console.error('refreshData error', e)
     }
   }, [account])
@@ -133,7 +142,7 @@ export default function App() {
   // Live-tick the pending reward every second between chain refreshes —
   // this is a client-side estimate, purely visual, resynced on refreshData()
   useEffect(() => {
-    if (!account || Number(stakedAmount) <= 0) return
+    if (!account || !rewardRate || Number(stakedAmount) <= 0) return
     const id = setInterval(() => {
       const staked = Number(stakedAmount)
       const perSecond = (staked * rewardRate) / 1e18
@@ -325,6 +334,10 @@ export default function App() {
           </button>
         ) : (
           <div className="panel">
+            <div className="apr-row">
+              <span>Live APR <strong className="mono">{formatApr(rewardRate)}</strong></span>
+              <span>Testnet · Variable rate</span>
+            </div>
             <div className="stat-row">
               <div className="stat">
                 <span className="stat-label">Staked</span>

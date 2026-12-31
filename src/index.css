@@ -376,6 +376,23 @@ body {
   text-align: left;
 }
 
+.apr-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.apr-row strong {
+  margin-left: 6px;
+  color: var(--accent-teal);
+  font-size: 17px;
+}
+
 .stat-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
