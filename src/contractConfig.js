@@ -2,9 +2,9 @@
 export const ARC_TESTNET = {
   chainId: '0x4CEF52', // 5042002 in hex
   chainName: 'Arc Testnet',
-  nativeCurrency: { name: 'USDC', symbol: 'USDC', decimals: 6 },
-  rpcUrls: ['https://rpc.testnet.arc.network'],
-  blockExplorerUrls: ['https://testnet.arcscan.app'],
+  nativeCurrency: { name: 'USDC', symbol: 'USDC', decimals: 18 },
+  rpcUrls: ['https://rpc.testnet.arc.io'],
+  blockExplorerUrls: ['https://explorer.testnet.arc.io'],
 }
 
 // ---- Your deployed contract addresses ----
